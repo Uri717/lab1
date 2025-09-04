@@ -1,0 +1,39 @@
+apply plugin: 'java'
+apply plugin: 'checkstyle'
+
+sourceSets {
+	main {
+	  java {
+		srcDirs = ['LabProject/src']
+	  }
+	}
+	test {
+	  java {
+	     srcDirs = ['LabProject/test']
+	  }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+test {
+  useJUnitPlatform()
+
+  // load test suite from the jar
+  File testJar = file("LabProject/Lab1Checklist.jar")
+  testClassesDirs += zipTree(testJar)
+
+  include("**/*Checklist.class")
+  
+  timeout = Duration.ofMinutes(10)
+  
+  workingDir = "LabProject"
+}
+
+dependencies {
+    testImplementation('org.junit.jupiter:junit-jupiter:5.10.2')
+	testImplementation files('LabProject/Lab1Checklist.jar')
+	testImplementation files('LabProject/assignDeps.jar')
+}
